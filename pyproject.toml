@@ -1,0 +1,35 @@
+[project]
+name = "aodmc"
+version = "0.1.0"
+description = "Motion correction for Femtonics AOD two-photon recordings: chessboard tiles and multi-cube volumes"
+readme = "README.md"
+license = "GPL-3.0-only"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Sergio Bernal-Garcia", email = "smb2318@columbia.edu" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "h5py>=3.12",
+    "matplotlib>=3.9",
+    "numpy>=2.0",
+    "ome-zarr>=0.21",
+    "scipy>=1.14",
+    "tifffile>=2026.9.20",
+    "zarr>=3.1",
+]
+
+[project.scripts]
+aodmc = "aodmc.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.11.21,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 120
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
