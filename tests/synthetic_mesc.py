@@ -15,7 +15,7 @@ def _s(text: str) -> np.ndarray:
 def new_mesc(path: Path) -> h5py.File:
     f = h5py.File(path, "w")
     f.attrs["Vendor"] = _s("Femtonics Ltd.")
-    f.attrs["CreationTime"], f.attrs["VecMSessionsSize"] = np.array([1791759208.0]), np.array([1], np.uint64)
+    f.attrs["CreationTime"], f.attrs["VecMSessionsSize"] = np.array([1700000000.0]), np.array([1], np.uint64)
     return f
 
 
@@ -31,7 +31,7 @@ def write_unit(f, unit, method, n, h, w, *, cubes, edge_px, px, slices=None, dz=
     a["VecChannelsSize"], a["Channel_0_Name"] = np.array([1], np.uint64), _s("UG")
     a["Channel_0_Conversion_ConversionLinearOffset"] = np.array([-1666.0])
     a["Channel_0_Conversion_ConversionLinearScale"] = np.array([1.0])
-    a["MeasurementDatePosix"] = np.array([1791759208], np.uint64)
+    a["MeasurementDatePosix"] = np.array([1700000000], np.uint64)
     a["TStepInMs"], a["T0InMs"] = np.array([tstep_ms]), np.array([0.0])
     a["MeasurementLengthInMs"] = np.array([tstep_ms * (n if slices is None else n // slices)])
     rng = np.random.default_rng(unit)
